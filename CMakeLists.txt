@@ -149,6 +149,13 @@ set(include_ut_directory ${base_directory}/unit_test)
 # Configure CMAKE
 message(STATUS "Configuring CMAKE")
 set(CMAKE_CXX_STANDARD 17)
+# nachmi: AASDK_STATIC=ON builds static libraries against static Boost (cross/toolchain.cmake, the unit)
+option(AASDK_STATIC "Static aasdk/aap_protobuf and static Boost" OFF)
+if(AASDK_STATIC)
+    set(AASDK_LIBRARY_TYPE STATIC)
+else()
+    set(AASDK_LIBRARY_TYPE SHARED)
+endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 string(APPEND CMAKE_CXX_FLAGS " -fPIC -Wall -pedantic")
@@ -196,11 +203,13 @@ set(EXECUTABLE_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR}/bin)
 set (CMAKE_PROJECT_VERSION_PATCH ${_commit_timestamp})
 
 # Configure Boost
-set(Boost_USE_STATIC_LIBS OFF)
+set(Boost_USE_STATIC_LIBS ${AASDK_STATIC})
 set(Boost_USE_MULTITHREADED ON)
 set(Boost_USE_STATIC_RUNTIME OFF)
 
-add_definitions(-DBOOST_ALL_DYN_LINK)
+if(NOT AASDK_STATIC)
+    add_definitions(-DBOOST_ALL_DYN_LINK)
+endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     message(STATUS "Disabling Boost DEBUG logs")
@@ -290,7 +299,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")  # macOS
             ${include_files})
 else()
     message(NOTICE "Configuring SHARED Library")
-    add_library(aasdk SHARED
+    add_library(aasdk ${AASDK_LIBRARY_TYPE}
             ${source_files}
             ${include_files})
 endif()

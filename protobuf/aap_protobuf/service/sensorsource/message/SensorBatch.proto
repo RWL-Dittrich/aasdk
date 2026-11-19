@@ -22,6 +22,7 @@ import "aap_protobuf/service/sensorsource/message/GyroscopeData.proto";
 import "aap_protobuf/service/sensorsource/message/TirePressureData.proto";
 import "aap_protobuf/service/sensorsource/message/TollCardData.proto";
 import "aap_protobuf/service/sensorsource/message/GpsSatellite.proto";
+import "aap_protobuf/service/sensorsource/message/EnergyModelData.proto";
 
 
 package aap_protobuf.service.sensorsource.message;
@@ -49,4 +50,5 @@ message SensorBatch {
     repeated GyroscopeData gyroscope_data = 20;
     repeated GpsSatelliteData gps_satellite_data = 21;
     repeated TollCardData toll_card_data = 22;
+    repeated EnergyModelData energy_model_data = 23;  // nachmi
 }

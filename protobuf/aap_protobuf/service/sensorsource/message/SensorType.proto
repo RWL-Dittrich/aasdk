@@ -26,4 +26,5 @@ enum SensorType
     SENSOR_GYROSCOPE_DATA = 20;
     SENSOR_GPS_SATELLITE_DATA = 21;
     SENSOR_TOLL_CARD = 22;
+    SENSOR_VEHICLE_ENERGY_MODEL_DATA = 23;  // nachmi: EnergyModelData.proto
 }

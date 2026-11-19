@@ -130,6 +130,12 @@ namespace aasdk {
     size_t Cryptor::encrypt(common::Data &output, const common::DataConstBuffer &buffer) {
       std::lock_guard<decltype(mutex_)> lock(mutex_);
 
+      // nachmi: a message sent after deinit() (session over: quit, or the phone left) called SSL_write(nullptr), a
+      // segfault that took nachmi-aa down (car 2026-11-10, twice in one drive). The senders reject on this error.
+      if (ssl_ == nullptr) {
+        throw error::Error(error::ErrorCode::SSL_WRITE);
+      }
+
       size_t totalWrittenBytes = 0;
 
       while (totalWrittenBytes < buffer.size) {
@@ -150,6 +156,10 @@ namespace aasdk {
       int overhead = 29;
       int length = frameLength - overhead;
       std::lock_guard<decltype(mutex_)> lock(mutex_);
+
+      if (ssl_ == nullptr) {  // nachmi: as in encrypt(): a frame that arrives after deinit()
+        throw error::Error(error::ErrorCode::SSL_READ);
+      }
 
       this->write(buffer);
       const size_t beginOffset = output.size();

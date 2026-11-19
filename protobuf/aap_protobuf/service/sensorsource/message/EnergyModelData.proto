@@ -1,0 +1,21 @@
+syntax="proto2";
+
+package aap_protobuf.service.sensorsource.message;
+
+// nachmi: the EV energy model (sensor 23) that Google Maps uses for EV routing. Undocumented; field numbers from
+// aa-proxy-rs's capture of a Ford (notes/projection-vehicle-data.md §3.3). Only the battery part is declared: the
+// consumption and charging curves (fields 2-9) stay unknown fields, so a model parsed from a file is sent on as is.
+message EnergyModelData {
+    optional EnergyModelBattery battery = 1;
+}
+
+message EnergyModelBattery {
+    optional EnergyModelWh energy = 3;     // energy in the battery now
+    optional EnergyModelWh capacity = 4;   // usable capacity
+    optional float air_density = 6;        // reference air density
+    optional float outside_temperature = 7;  // °C
+}
+
+message EnergyModelWh {
+    optional uint64 wh = 1;
+}

@@ -76,7 +76,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")  # macOS
     add_library(aap_protobuf STATIC ${PROTO_SRCS} ${PROTO_HDRS})
 else()
     message(NOTICE "Configuring SHARED Library")
-    add_library(aap_protobuf SHARED ${PROTO_SRCS} ${PROTO_HDRS})
+    if(NOT AASDK_LIBRARY_TYPE)
+        set(AASDK_LIBRARY_TYPE SHARED)
+    endif()
+    add_library(aap_protobuf ${AASDK_LIBRARY_TYPE} ${PROTO_SRCS} ${PROTO_HDRS})
 endif()
 
 target_link_libraries(aap_protobuf PUBLIC ${PROTOBUF_LIBRARIES})
