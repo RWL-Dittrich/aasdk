@@ -25,8 +25,8 @@
 namespace aasdk::channel::inputsource {
 
   InputSourceService::InputSourceService(boost::asio::io_service::strand &strand,
-                                         messenger::IMessenger::Pointer messenger)
-      : Channel(strand, std::move(messenger), messenger::ChannelId::INPUT_SOURCE) {
+                                         messenger::IMessenger::Pointer messenger, messenger::ChannelId id)
+      : Channel(strand, std::move(messenger), id) {
 
   }
 

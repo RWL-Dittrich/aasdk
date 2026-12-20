@@ -48,6 +48,7 @@ namespace aasdk::messenger {
     GENERIC_NOTIFICATION,
     WIFI_PROJECTION,
     MEDIA_SINK_VIDEO_CLUSTER,  // nachmi: a second video sink, the instrument cluster (DISPLAY_TYPE_CLUSTER)
+    INPUT_SOURCE_CLUSTER,      // nachmi: the instrument cluster's input (display 1)
     NONE = 255
   };
 

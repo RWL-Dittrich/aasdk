@@ -11,3 +11,4 @@ submodule, cross-built for the Peugeot e-208's NAC head unit by openauto/cross/b
   (`onNavigationState`, `onCurrentPosition`; default: ignored). `aasdk::setProtocolMinor()` sets the minor version the
   head unit asks for (default 6); with 7 the phone sends those two instead of the old turn and distance events.
 - `ChannelId::MEDIA_SINK_VIDEO_CLUSTER`: a second video sink, for the instrument cluster (DISPLAY_TYPE_CLUSTER).
+- `ChannelId::INPUT_SOURCE_CLUSTER` and an id for `InputSourceService`: the cluster display's own input source.
