@@ -21,3 +21,10 @@
 
 static const uint16_t AASDK_MAJOR = 1;
 static const uint16_t AASDK_MINOR = 6;
+
+namespace aasdk {
+  // nachmi: the minor version the head unit asks for (default AASDK_MINOR). 7 makes the phone send the navigation
+  // state and current position (lanes, arrival) on the navigation status channel. Set before a session starts.
+  void setProtocolMinor(uint16_t minor);
+  uint16_t protocolMinor();
+}
