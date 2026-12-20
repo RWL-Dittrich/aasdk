@@ -45,7 +45,7 @@ namespace aasdk {
 
         common::Data versionBuffer(4, 0);
         reinterpret_cast<uint16_t &>(versionBuffer[0]) = boost::endian::native_to_big(AASDK_MAJOR);
-        reinterpret_cast<uint16_t &>(versionBuffer[2]) = boost::endian::native_to_big(AASDK_MINOR);
+        reinterpret_cast<uint16_t &>(versionBuffer[2]) = boost::endian::native_to_big(aasdk::protocolMinor());
         message->insertPayload(versionBuffer);
         this->send(std::move(message), std::move(promise));
       }

@@ -25,7 +25,9 @@ namespace aasdk::channel::inputsource {
   class InputSourceService
       : public IInputSourceService, public Channel, public std::enable_shared_from_this<InputSourceService> {
   public:
-    InputSourceService(boost::asio::io_service::strand &strand, messenger::IMessenger::Pointer messenger);
+    // nachmi: id, for a second input source (the instrument cluster's)
+    InputSourceService(boost::asio::io_service::strand &strand, messenger::IMessenger::Pointer messenger,
+                       messenger::ChannelId id = messenger::ChannelId::INPUT_SOURCE);
 
     // Senders and Receivers
 

@@ -59,6 +59,10 @@ namespace aasdk::messenger {
         return "GENERIC_NOTIFICATION";
       case ChannelId::WIFI_PROJECTION:
         return "WIFI_PROJECTION";
+      case ChannelId::MEDIA_SINK_VIDEO_CLUSTER:
+        return "MEDIA_SINK_VIDEO_CLUSTER";
+      case ChannelId::INPUT_SOURCE_CLUSTER:
+        return "INPUT_SOURCE_CLUSTER";
       case ChannelId::NONE:
         return "NONE";
       default:

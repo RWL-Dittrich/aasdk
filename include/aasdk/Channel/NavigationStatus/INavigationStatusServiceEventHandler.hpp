@@ -21,6 +21,8 @@
 #include <aap_protobuf/service/navigationstatus/message/NavigationNextTurnDistanceEvent.pb.h>
 #include <aap_protobuf/service/navigationstatus/message/NavigationNextTurnEvent.pb.h>
 #include <aap_protobuf/service/navigationstatus/message/NavigationStatus.pb.h>
+#include <aap_protobuf/service/navigationstatus/message/NavigationState.pb.h>
+#include <aap_protobuf/service/navigationstatus/message/NavigationCurrentPosition.pb.h>
 #include "aasdk/Error/Error.hpp"
 
 namespace aasdk::channel::navigationstatus {
@@ -43,6 +45,13 @@ namespace aasdk::channel::navigationstatus {
 
     virtual void
     onDistanceEvent(const aap_protobuf::service::navigationstatus::message::NavigationNextTurnDistanceEvent &distanceEvent) = 0;
+
+    // nachmi: protocol 1.7's messages (the steps with lanes, the distances and arrival). A handler that does not
+    // override them gets them ignored, and must call receive() again itself: the default does not.
+    virtual void onNavigationState(const aap_protobuf::service::navigationstatus::message::NavigationState &) {}
+
+    virtual void
+    onCurrentPosition(const aap_protobuf::service::navigationstatus::message::NavigationCurrentPosition &) {}
   };
 
 }
